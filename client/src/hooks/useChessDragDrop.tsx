@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import { useChessStore } from '@/lib/stores/useChessStore';
 import { chessService } from '@/services/chessService';
+import { toast } from 'sonner';
 import type { Square, DraggedPiece } from '@/types/chess';
 
 export const useChessDragDrop = () => {
@@ -85,8 +86,8 @@ export const useChessDragDrop = () => {
       const moveSuccessful = makeMove(draggedPiece.sourceSquare, finalTargetSquare);
       
       if (!moveSuccessful) {
-        // Move failed - could show error feedback here
-        console.log('Invalid move attempted');
+        // Show error feedback
+        toast.error('Invalid move! Please try again.');
       }
     }
 

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 import { chessService } from "@/services/chessService";
 import { getLocalStorage, setLocalStorage } from "@/lib/utils";
+import { toast } from "sonner";
 import type { ChessSettings, GameStatus, ChessMove, DraggedPiece, Square } from "@/types/chess";
 
 interface ChessState {
@@ -100,6 +101,8 @@ export const useChessStore = create<ChessState>()(
       if (selectedSquare) {
         const moveSuccessful = get().makeMove(selectedSquare, square);
         if (!moveSuccessful) {
+          // Show error feedback
+          toast.error('Invalid move! Please try again.');
           // If move failed and clicked on own piece, select it
           if (piece && piece.color === chessService.getStatus().turn) {
             const legalMoves = settings.showLegalMoves ? chessService.getLegalMoves(square) : [];
