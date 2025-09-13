@@ -107,7 +107,7 @@ export const ChessBoard: React.FC = () => {
     <div className="flex flex-col items-center">
       {/* Board container */}
       <div 
-        className="relative bg-slate-800 dark:bg-slate-700 p-2 rounded-lg shadow-2xl transition-colors"
+        className="relative w-[min(92vw,85vh)] bg-slate-800 dark:bg-slate-700 p-2 rounded-lg shadow-2xl transition-colors mx-auto"
         onContextMenu={(e) => e.preventDefault()} // Prevent right-click menu
       >
         {/* Board grid */}
