@@ -4,6 +4,7 @@ import { StatusBar } from "./components/chess/StatusBar";
 import { GameControls } from "./components/chess/GameControls";
 import { MoveList } from "./components/chess/MoveList";
 import { PositionAnalysis } from "./components/chess/PositionAnalysis";
+import { ScoreBoard } from "./components/chess/ScoreBoard";
 import { useChessStore } from "./lib/stores/useChessStore";
 import { ThemeProvider } from "./components/theme-provider";
 import { ThemeToggle } from "./components/ui/theme-toggle";
@@ -57,6 +58,7 @@ function App() {
 
           {/* Right column: Additional info (desktop) */}
           <div className="hidden lg:block space-y-4">
+            <ScoreBoard />
             <PositionAnalysis fen={fen} />
             
             <div className="p-4 bg-white dark:bg-slate-800 rounded-lg border dark:border-slate-700 shadow-sm transition-colors">

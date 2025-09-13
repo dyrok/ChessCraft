@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useChessStore } from '@/lib/stores/useChessStore';
-import { Crown, AlertTriangle, Shield, HandMetal, RotateCcw } from 'lucide-react';
+import { Crown, AlertTriangle, Shield, HandMetal, RotateCcw, X, RefreshCw } from 'lucide-react';
 
 export const StatusBar: React.FC = () => {
-  const { gameStatus, moveHistory } = useChessStore();
+  const { gameStatus, moveHistory, resetGame } = useChessStore();
+  const [showGameOver, setShowGameOver] = useState(true);
+
+  // Reset dialog visibility when game ends
+  useEffect(() => {
+    if (gameStatus.isGameOver) {
+      setShowGameOver(true);
+    }
+  }, [gameStatus.isGameOver]);
 
   const getStatusIcon = () => {
     if (gameStatus.isCheckmate) {
@@ -76,18 +84,47 @@ export const StatusBar: React.FC = () => {
       </div>
 
       {/* Game over overlay */}
-      {gameStatus.isGameOver && (
+      {gameStatus.isGameOver && showGameOver && (
         <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 rounded-lg">
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl text-center max-w-sm transition-colors">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl text-center max-w-sm transition-colors relative">
+            {/* Close button */}
+            <button
+              onClick={() => setShowGameOver(false)}
+              className="absolute top-2 right-2 p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full transition-colors"
+              aria-label="Close dialog"
+            >
+              <X className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            </button>
+            
             <div className="flex justify-center mb-4">
               {getStatusIcon()}
             </div>
             <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
               Game Over
             </h2>
-            <p className="text-slate-600 dark:text-slate-300 mb-4">
+            <p className="text-slate-600 dark:text-slate-300 mb-6">
               {getStatusText()}
             </p>
+            
+            {/* Action buttons */}
+            <div className="flex gap-3 justify-center">
+              <button
+                onClick={() => {
+                  resetGame();
+                  setShowGameOver(false);
+                }}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors"
+              >
+                <RefreshCw className="w-4 h-4" />
+                New Game
+              </button>
+              <button
+                onClick={() => setShowGameOver(false)}
+                className="px-4 py-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-600 dark:hover:bg-slate-500 text-slate-700 dark:text-slate-200 rounded-md transition-colors"
+              >
+                Continue
+              </button>
+            </div>
           </div>
         </div>
       )}

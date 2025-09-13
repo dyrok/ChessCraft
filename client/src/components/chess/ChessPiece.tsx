@@ -60,7 +60,7 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
     >
       <span 
         className={`
-          text-4xl md:text-5xl lg:text-6xl font-bold
+          text-2xl md:text-3xl lg:text-4xl font-bold
           drop-shadow-lg ${prefersReducedMotion ? '' : 'transition-all duration-200'}
           ${color === 'w' 
             ? 'text-white [text-shadow:2px_2px_4px_rgba(0,0,0,0.8)]' 
