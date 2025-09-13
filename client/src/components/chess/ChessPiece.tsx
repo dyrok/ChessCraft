@@ -38,9 +38,7 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
     pointerEvents: 'none',
     transform: 'translate(-50%, -50%)', // Center the piece on the cursor
   } : {
-    position: 'relative',
     zIndex: isSelected ? 100 : 10,
-    pointerEvents: 'auto',
   };
 
   return (

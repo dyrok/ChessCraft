@@ -43,8 +43,10 @@ export const useChessDragDrop = () => {
     setDragOffset({ x: clientX, y: clientY }); // Initialize with current mouse position
     clearSelection();
     
-    // Prevent default to avoid text selection
-    event.preventDefault();
+    // Prevent default for mouse events only to avoid blocking touch taps
+    if (!('touches' in event)) {
+      event.preventDefault();
+    }
     
     return true;
   }, [setDraggedPiece, clearSelection]);
