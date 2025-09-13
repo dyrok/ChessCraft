@@ -107,11 +107,11 @@ export const ChessBoard: React.FC = () => {
     <div className="flex flex-col items-center">
       {/* Board container */}
       <div 
-        className="relative w-[min(92vw,85vh)] bg-slate-800 dark:bg-slate-700 p-2 rounded-lg shadow-2xl transition-colors mx-auto"
+        className="relative w-full bg-slate-800 dark:bg-slate-700 p-2 rounded-lg shadow-2xl transition-colors"
         onContextMenu={(e) => e.preventDefault()} // Prevent right-click menu
       >
         {/* Board grid */}
-        <div className="grid grid-cols-8 gap-0 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl">
+        <div className="grid grid-cols-8 gap-0 w-full max-w-sm sm:max-w-md md:max-w-lg aspect-square mx-auto">
           {sortedSquares.map((square) => {
             const isSelected = selectedSquare === square;
             const isLegalMove = legalMoves.includes(square);
