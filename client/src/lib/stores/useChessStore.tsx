@@ -38,6 +38,10 @@ interface ChessState {
   
   // Replay functionality
   loadPositionFromHistory: (upToIndex: number) => boolean;
+  
+  // PGN functionality
+  exportGameToPGN: (headers?: Record<string, string>) => string;
+  importGameFromPGN: (pgn: string) => boolean;
 }
 
 const DEFAULT_SETTINGS: ChessSettings = {
@@ -262,6 +266,35 @@ export const useChessStore = create<ChessState>()(
         return true;
       }
       
+      return false;
+    },
+
+    // PGN Import/Export functionality
+    exportGameToPGN: (headers?: Record<string, string>) => {
+      return chessService.getGamePGN(headers);
+    },
+
+    importGameFromPGN: (pgn: string) => {
+      const success = chessService.importFromPGN(pgn);
+      if (success) {
+        const newFen = chessService.getFen();
+        const newHistory = chessService.getHistory();
+        const newStatus = chessService.getStatus();
+        
+        set({ 
+          fen: newFen,
+          gameStatus: newStatus,
+          moveHistory: newHistory,
+          selectedSquare: null,
+          legalMoves: [],
+          lastMove: newHistory.length > 0 ? newHistory[newHistory.length - 1] : null
+        });
+        
+        // Update persistence
+        get().saveToLocalStorage();
+        get().saveToUrl();
+        return true;
+      }
       return false;
     },
   }))

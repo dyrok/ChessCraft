@@ -3,6 +3,7 @@ import { ChessBoard } from "./components/chess/ChessBoard";
 import { StatusBar } from "./components/chess/StatusBar";
 import { GameControls } from "./components/chess/GameControls";
 import { MoveList } from "./components/chess/MoveList";
+import { PositionAnalysis } from "./components/chess/PositionAnalysis";
 import { useChessStore } from "./lib/stores/useChessStore";
 import { ThemeProvider } from "./components/theme-provider";
 import { ThemeToggle } from "./components/ui/theme-toggle";
@@ -10,7 +11,7 @@ import { Toaster } from "sonner";
 import "@fontsource/inter";
 
 function App() {
-  const { loadFromLocalStorage, loadFromUrl } = useChessStore();
+  const { loadFromLocalStorage, loadFromUrl, fen } = useChessStore();
 
   // Initialize game state on app load
   useEffect(() => {
@@ -56,16 +57,8 @@ function App() {
 
           {/* Right column: Additional info (desktop) */}
           <div className="hidden lg:block space-y-4">
-            <div className="p-4 bg-white dark:bg-slate-800 rounded-lg border dark:border-slate-700 shadow-sm transition-colors">
-              <h3 className="font-semibold text-slate-700 dark:text-slate-200 mb-3">Game Info</h3>
-              <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <p><strong>Engine:</strong> chess.js</p>
-                <p><strong>Format:</strong> Standard Chess</p>
-                <p><strong>Controls:</strong> Drag & Drop, Click to Move</p>
-                <p><strong>Features:</strong> Full rules validation</p>
-              </div>
-            </div>
-
+            <PositionAnalysis fen={fen} />
+            
             <div className="p-4 bg-white dark:bg-slate-800 rounded-lg border dark:border-slate-700 shadow-sm transition-colors">
               <h3 className="font-semibold text-slate-700 dark:text-slate-200 mb-3">Quick Help</h3>
               <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">

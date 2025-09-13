@@ -1,6 +1,7 @@
 import React from 'react';
 import { useChessStore } from '@/lib/stores/useChessStore';
 import { Button } from '@/components/ui/button';
+import { PGNControls } from './PGNControls';
 import { 
   RotateCcw, 
   Undo, 
@@ -146,6 +147,11 @@ export const GameControls: React.FC = () => {
           )}
           Sound
         </Button>
+      </div>
+
+      {/* PGN Controls */}
+      <div className="flex justify-center">
+        <PGNControls />
       </div>
 
       {/* Keyboard shortcuts hint */}
