@@ -42,13 +42,13 @@ export const StatusBar: React.FC = () => {
   };
 
   const getStatusColor = () => {
-    if (gameStatus.isCheckmate) return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-    if (gameStatus.isCheck) return 'text-red-600 bg-red-50 border-red-200';
-    if (gameStatus.isStalemate || gameStatus.isDraw) return 'text-gray-600 bg-gray-50 border-gray-200';
+    if (gameStatus.isCheckmate) return 'text-yellow-600 bg-yellow-50 border-yellow-200 dark:text-yellow-400 dark:bg-yellow-900/20 dark:border-yellow-700';
+    if (gameStatus.isCheck) return 'text-red-600 bg-red-50 border-red-200 dark:text-red-400 dark:bg-red-900/20 dark:border-red-700';
+    if (gameStatus.isStalemate || gameStatus.isDraw) return 'text-gray-600 bg-gray-50 border-gray-200 dark:text-gray-400 dark:bg-gray-900/20 dark:border-gray-700';
     
     return gameStatus.turn === 'w' 
-      ? 'text-slate-700 bg-slate-100 border-slate-200'
-      : 'text-slate-100 bg-slate-800 border-slate-600';
+      ? 'text-slate-700 bg-slate-100 border-slate-200 dark:text-slate-200 dark:bg-slate-700 dark:border-slate-600'
+      : 'text-slate-100 bg-slate-800 border-slate-600 dark:text-slate-100 dark:bg-slate-700 dark:border-slate-500';
   };
 
   const moveCount = Math.ceil(moveHistory.length / 2);
@@ -68,7 +68,7 @@ export const StatusBar: React.FC = () => {
       </div>
 
       {/* Move counter */}
-      <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-md text-slate-600">
+      <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded-md text-slate-600 dark:text-slate-300 transition-colors">
         <RotateCcw className="w-4 h-4" />
         <span className="text-sm font-medium">
           Move {moveCount}
@@ -78,14 +78,14 @@ export const StatusBar: React.FC = () => {
       {/* Game over overlay */}
       {gameStatus.isGameOver && (
         <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 rounded-lg">
-          <div className="bg-white p-6 rounded-lg shadow-xl text-center max-w-sm">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl text-center max-w-sm transition-colors">
             <div className="flex justify-center mb-4">
               {getStatusIcon()}
             </div>
-            <h2 className="text-xl font-bold text-slate-800 mb-2">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
               Game Over
             </h2>
-            <p className="text-slate-600 mb-4">
+            <p className="text-slate-600 dark:text-slate-300 mb-4">
               {getStatusText()}
             </p>
           </div>

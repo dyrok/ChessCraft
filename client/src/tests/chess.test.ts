@@ -133,8 +133,8 @@ describe('ChessService - Edge Cases', () => {
 
   describe('Stalemate', () => {
     it('should detect stalemate', () => {
-      // Actual stalemate position: Black king trapped with no legal moves but not in check
-      const fenStalemate = '8/8/8/8/8/8/p7/k6K b - - 0 1';
+      // Well-known stalemate position: King and pawn endgame
+      const fenStalemate = '7k/5KPP/8/8/8/8/8/8 b - - 0 1';
       chessService.loadFen(fenStalemate);
       
       const status = chessService.getStatus();

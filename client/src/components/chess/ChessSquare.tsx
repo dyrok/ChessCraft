@@ -2,6 +2,7 @@ import React from 'react';
 import { ChessPiece } from './ChessPiece';
 import { chessService } from '@/services/chessService';
 import { getSquareColor, getSquareLabel } from '@/utils/chessUtils';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { Square } from '@/types/chess';
 
 interface ChessSquareProps {
@@ -40,6 +41,7 @@ export const ChessSquare: React.FC<ChessSquareProps> = ({
   const piece = chessService.getPiece(square);
   const squareColor = getSquareColor(square);
   const isLight = squareColor === 'light';
+  const prefersReducedMotion = useReducedMotion();
   
   // Calculate file and rank for coordinate display
   const file = square[0];
@@ -97,7 +99,7 @@ export const ChessSquare: React.FC<ChessSquareProps> = ({
       data-square={square}
       className={`
         relative aspect-square cursor-pointer
-        transition-all duration-200 ease-in-out
+        ${prefersReducedMotion ? '' : 'transition-all duration-200 ease-in-out'}
         ${isLight 
           ? 'bg-gradient-to-br from-slate-200 to-slate-300' 
           : 'bg-gradient-to-br from-slate-600 to-slate-700'
@@ -111,7 +113,7 @@ export const ChessSquare: React.FC<ChessSquareProps> = ({
           : ''
         }
         ${isInCheck 
-          ? 'ring-4 ring-red-500 ring-opacity-80 animate-pulse' 
+          ? `ring-4 ring-red-500 ring-opacity-80 ${prefersReducedMotion ? '' : 'animate-pulse'}` 
           : ''
         }
         ${isLegalMove 

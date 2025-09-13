@@ -107,7 +107,7 @@ export const ChessBoard: React.FC = () => {
     <div className="flex flex-col items-center">
       {/* Board container */}
       <div 
-        className="relative bg-slate-800 p-2 rounded-lg shadow-2xl"
+        className="relative bg-slate-800 dark:bg-slate-700 p-2 rounded-lg shadow-2xl transition-colors"
         onContextMenu={(e) => e.preventDefault()} // Prevent right-click menu
       >
         {/* Board grid */}
@@ -142,7 +142,7 @@ export const ChessBoard: React.FC = () => {
 
         {/* Keyboard navigation hint */}
         <div className="absolute -bottom-8 left-0 right-0 text-center">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Use arrow keys, Enter to select, Escape to clear
           </p>
         </div>

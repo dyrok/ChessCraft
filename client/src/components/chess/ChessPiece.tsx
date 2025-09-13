@@ -1,5 +1,6 @@
 import React from 'react';
 import { getPieceSymbol, getPieceName } from '@/utils/chessUtils';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { PieceType, PieceColor, Square } from '@/types/chess';
 
 interface ChessPieceProps {
@@ -27,6 +28,7 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
 }) => {
   const symbol = getPieceSymbol(type, color);
   const pieceName = getPieceName(type, color);
+  const prefersReducedMotion = useReducedMotion();
 
   const pieceStyle: React.CSSProperties = {
     transform: isDragging ? `translate(${dragOffset.x}px, ${dragOffset.y}px)` : undefined,
@@ -39,8 +41,9 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
     <div
       className={`
         absolute inset-0 flex items-center justify-center cursor-pointer
-        select-none touch-none transition-transform duration-75
-        ${isSelected ? 'scale-110' : 'hover:scale-105'}
+        select-none touch-none
+        ${prefersReducedMotion ? '' : 'transition-transform duration-75'}
+        ${isSelected && !prefersReducedMotion ? 'scale-110' : prefersReducedMotion ? '' : 'hover:scale-105'}
         ${isDragging ? 'opacity-80' : 'opacity-100'}
         ${className}
       `}
@@ -54,7 +57,7 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
       <span 
         className={`
           text-4xl md:text-5xl lg:text-6xl font-bold
-          drop-shadow-lg transition-all duration-200
+          drop-shadow-lg ${prefersReducedMotion ? '' : 'transition-all duration-200'}
           ${color === 'w' 
             ? 'text-slate-100 [text-shadow:1px_1px_2px_rgba(0,0,0,0.8)]' 
             : 'text-slate-800 [text-shadow:1px_1px_2px_rgba(255,255,255,0.3)]'

@@ -142,6 +142,36 @@ export class ChessService {
   }
 
   /**
+   * Load position by replaying moves from history up to a specific index
+   */
+  loadPositionFromMoves(moves: ChessMove[], upToIndex: number): boolean {
+    try {
+      // Reset to starting position
+      this.chess.reset();
+      
+      // Apply moves up to the specified index
+      for (let i = 0; i < upToIndex && i < moves.length; i++) {
+        const move = moves[i];
+        const moveOptions: any = { from: move.from, to: move.to };
+        if (move.promotion) {
+          moveOptions.promotion = move.promotion;
+        }
+        
+        const result = this.chess.move(moveOptions);
+        if (!result) {
+          console.error('Failed to apply move during replay:', move, 'at index', i);
+          return false;
+        }
+      }
+      
+      return true;
+    } catch (error) {
+      console.error('Error during move replay:', error);
+      return false;
+    }
+  }
+
+  /**
    * Get ASCII representation of the board (for debugging)
    */
   ascii(): string {

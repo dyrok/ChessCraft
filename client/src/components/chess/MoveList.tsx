@@ -7,7 +7,7 @@ import { Play, Pause, SkipBack, SkipForward, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const MoveList: React.FC = () => {
-  const { moveHistory, loadPosition, resetGame } = useChessStore();
+  const { moveHistory, loadPosition, resetGame, loadPositionFromHistory } = useChessStore();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [replayMode, setReplayMode] = useState(false);
   const [currentReplayMove, setCurrentReplayMove] = useState(0);
@@ -42,11 +42,10 @@ export const MoveList: React.FC = () => {
   };
 
   const loadFromMoveHistory = (moveIndex: number) => {
-    resetGame();
-    // Apply moves up to the specified index
-    for (let i = 0; i < moveIndex && i < moveHistory.length; i++) {
-      // This would require a way to replay moves from the service
-      // For now, we'll just update the current replay position
+    const success = loadPositionFromHistory(moveIndex);
+    if (!success) {
+      console.error('Failed to load position from move history at index:', moveIndex);
+      toast.error('Failed to load position');
     }
   };
 
@@ -85,9 +84,9 @@ export const MoveList: React.FC = () => {
 
   if (moveHistory.length === 0) {
     return (
-      <div className="p-4 text-center text-slate-500">
+      <div className="p-4 text-center text-slate-500 dark:text-slate-400">
         <p className="text-sm">No moves yet</p>
-        <p className="text-xs mt-1">Moves will appear here as you play</p>
+        <p className="text-xs mt-1 dark:text-slate-400">Moves will appear here as you play</p>
       </div>
     );
   }
@@ -104,10 +103,10 @@ export const MoveList: React.FC = () => {
   }
 
   return (
-    <div className="border rounded-lg bg-white">
-      <div className="p-3 border-b bg-slate-50">
+    <div className="border rounded-lg bg-white dark:bg-slate-800 dark:border-slate-700 transition-colors">
+      <div className="p-3 border-b bg-slate-50 dark:bg-slate-700 dark:border-slate-600 transition-colors">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-sm text-slate-700">Move History</h3>
+          <h3 className="font-semibold text-sm text-slate-700 dark:text-slate-200">Move History</h3>
           {!replayMode ? (
             <Button
               onClick={startReplay}
@@ -157,7 +156,7 @@ export const MoveList: React.FC = () => {
             >
               <SkipForward className="w-3 h-3" />
             </Button>
-            <span className="text-xs text-slate-500 ml-2">
+            <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">
               {currentReplayMove} / {moveHistory.length}
             </span>
           </div>

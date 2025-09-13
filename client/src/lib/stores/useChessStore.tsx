@@ -35,6 +35,9 @@ interface ChessState {
   loadFromLocalStorage: () => void;
   saveToUrl: () => void;
   loadFromUrl: () => void;
+  
+  // Replay functionality
+  loadPositionFromHistory: (upToIndex: number) => boolean;
 }
 
 const DEFAULT_SETTINGS: ChessSettings = {
@@ -238,6 +241,28 @@ export const useChessStore = create<ChessState>()(
       if (fenParam) {
         get().loadPosition(fenParam);
       }
+    },
+    
+    loadPositionFromHistory: (upToIndex: number) => {
+      const { moveHistory } = get();
+      
+      if (chessService.loadPositionFromMoves(moveHistory, upToIndex)) {
+        const newFen = chessService.getFen();
+        const newStatus = chessService.getStatus();
+        const lastMove = upToIndex > 0 ? moveHistory[upToIndex - 1] : null;
+        
+        set({
+          fen: newFen,
+          gameStatus: newStatus,
+          lastMove,
+          selectedSquare: null,
+          legalMoves: [],
+        });
+        
+        return true;
+      }
+      
+      return false;
     },
   }))
 );
