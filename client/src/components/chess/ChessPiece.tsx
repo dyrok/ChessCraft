@@ -30,11 +30,17 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
   const pieceName = getPieceName(type, color);
   const prefersReducedMotion = useReducedMotion();
 
-  const pieceStyle: React.CSSProperties = {
-    transform: isDragging ? `translate(${dragOffset.x}px, ${dragOffset.y}px)` : undefined,
-    zIndex: isDragging ? 1000 : isSelected ? 100 : 10,
-    position: isDragging ? 'fixed' : 'relative',
-    pointerEvents: isDragging ? 'none' : 'auto',
+  const pieceStyle: React.CSSProperties = isDragging ? {
+    position: 'fixed',
+    left: `${dragOffset.x}px`,
+    top: `${dragOffset.y}px`,
+    zIndex: 1000,
+    pointerEvents: 'none',
+    transform: 'translate(-50%, -50%)', // Center the piece on the cursor
+  } : {
+    position: 'relative',
+    zIndex: isSelected ? 100 : 10,
+    pointerEvents: 'auto',
   };
 
   return (
@@ -59,8 +65,8 @@ export const ChessPiece: React.FC<ChessPieceProps> = ({
           text-4xl md:text-5xl lg:text-6xl font-bold
           drop-shadow-lg ${prefersReducedMotion ? '' : 'transition-all duration-200'}
           ${color === 'w' 
-            ? 'text-slate-100 [text-shadow:1px_1px_2px_rgba(0,0,0,0.8)]' 
-            : 'text-slate-800 [text-shadow:1px_1px_2px_rgba(255,255,255,0.3)]'
+            ? 'text-white [text-shadow:2px_2px_4px_rgba(0,0,0,0.8)]' 
+            : 'text-slate-900 [text-shadow:2px_2px_4px_rgba(255,255,255,0.8)]'
           }
         `}
         style={{ 

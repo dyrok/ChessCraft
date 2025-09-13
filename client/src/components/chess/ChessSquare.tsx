@@ -138,7 +138,7 @@ export const ChessSquare: React.FC<ChessSquareProps> = ({
           className="absolute inset-0 flex items-center justify-center"
           style={{ pointerEvents: 'none' }}
         >
-          <div className="w-3 h-3 bg-green-400 rounded-full opacity-60" />
+          <div className="w-4 h-4 bg-green-400 rounded-full opacity-80 shadow-lg" />
         </div>
       )}
 
@@ -148,7 +148,7 @@ export const ChessSquare: React.FC<ChessSquareProps> = ({
           className="absolute inset-0"
           style={{ pointerEvents: 'none' }}
         >
-          <div className="absolute inset-1 border-2 border-green-400 rounded-full opacity-60" />
+          <div className="absolute inset-0 border-4 border-green-400 rounded-lg opacity-70 shadow-lg" />
         </div>
       )}
 

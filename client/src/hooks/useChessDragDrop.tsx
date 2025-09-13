@@ -40,6 +40,7 @@ export const useChessDragDrop = () => {
     
     setDraggedPiece(draggedPieceData);
     setIsDragging(true);
+    setDragOffset({ x: clientX, y: clientY }); // Initialize with current mouse position
     clearSelection();
     
     // Prevent default to avoid text selection
@@ -54,9 +55,10 @@ export const useChessDragDrop = () => {
     const clientX = 'touches' in event ? event.touches[0].clientX : event.clientX;
     const clientY = 'touches' in event ? event.touches[0].clientY : event.clientY;
     
+    // Use absolute coordinates for fixed positioning
     const newOffset = {
-      x: clientX - dragStartPos.current.x,
-      y: clientY - dragStartPos.current.y
+      x: clientX,
+      y: clientY
     };
     
     setDragOffset(newOffset);
