@@ -1,4 +1,4 @@
-# Modern Chess (2D)
+# Modern Chess (2D) - ISU SFT CSF ASSIGNMENT 2025
 
 Modern Chess is a responsive, full-featured **2D chess application** built with React, TypeScript and Express. It delivers a smooth chess experience with drag-and-drop piece movement, move history, PGN import/export and real-time analysis. The app is designed for chess players who want a modern, accessible interface without unnecessary complexity.
 
